@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scuolagiochi — small browser games</title>
+<meta name="description" content="A shelf of lightweight browser games. Search, pick a category, and play in the page. No account, no download.">
+<meta name="theme-color" content="#f7f3e8">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#games">Skip to games</a>
+
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="./" aria-label="Scuolagiochi home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M7 9h11a5 5 0 0 1 0 10H7z"/>
+          <path d="M7 19h12a5 5 0 0 1 0 10H7z"/>
+        </svg>
+      </span>
+      <span class="brand-name">Scuola<span>giochi</span></span>
+    </a>
+
+    <form class="search" role="search" onsubmit="return false">
+      <label class="sr" for="q">Search games</label>
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/>
+      </svg>
+      <input id="q" type="search" placeholder="Search a game, a genre, a mood" autocomplete="off" spellcheck="false">
+      <kbd class="key">/</kbd>
+    </form>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="kicker">No installs · No accounts · Just play</p>
+      <h1 id="hero-h">Twenty minutes <span class="scribble">to spare?</span></h1>
+      <p class="lede">A little shelf of browser games that open right here in the page. Pick something, aim for a personal best, close the tab.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#games" id="surprise">Pick a game for me</a>
+        <a class="btn btn-quiet" href="#games">Browse the shelf</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ticket">
+        <p class="ticket-top">Fresh off the shelf</p>
+        <p class="ticket-game" id="feat-title">Snake</p>
+        <p class="ticket-meta" id="feat-meta">Arcade · Arrow keys</p>
+        <div class="ticket-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" class="wrap shelf" aria-labelledby="shelf-h">
+    <div class="shelf-head">
+      <h2 id="shelf-h">The shelf</h2>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <div class="shelf-tools">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="sort">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="az">A to Z</option>
+          <option value="category">By category</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">Nothing on that shelf.</p>
+      <p>Try a different word or pick another category.</p>
+      <button class="btn btn-quiet" id="reset" type="button">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="wrap about" aria-labelledby="about-h">
+    <div class="about-box">
+      <h2 id="about-h">How this works</h2>
+      <p>Every game is a self-contained HTML file from the Scuolagiochi repository. This page only lists them and loads the one you pick into an iframe, so the games stay exactly as they were built.</p>
+      <ul class="about-points">
+        <li><strong>No download</strong> — the game runs in the browser.</li>
+        <li><strong>No account</strong> — nothing to sign up for.</li>
+        <li><strong>No tracking</strong> — no analytics, no backend.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>Scuolagiochi — built for spare minutes between lessons.</p>
+    <p class="foot-note">Game files belong to their original authors.</p>
+  </div>
+</footer>
+
+<!-- Play view -->
+<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="p-title" tabindex="-1" hidden>
+  <div class="player-bar">
+    <button class="btn btn-quiet btn-icon" id="close" type="button" aria-label="Back to the shelf">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      <span>Shelf</span>
+    </button>
+    <div class="player-title">
+      <p id="p-cat" class="player-cat"></p>
+      <h2 id="p-title"></h2>
+    </div>
+    <div class="player-actions">
+      <button class="btn btn-quiet btn-icon" id="reload" type="button" title="Restart game">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+        <span>Restart</span>
+      </button>
+      <button class="btn btn-quiet btn-icon" id="full" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+        <span>Full screen</span>
+      </button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <iframe id="frame" title="Game" allow="fullscreen; gamepad; autoplay" allowfullscreen></iframe>
+    <div class="stage-note" id="stage-note" hidden>
+      <span class="stage-note-art" aria-hidden="true">🎮</span>
+      <p class="stage-note-title">This game's file isn't here yet</p>
+      <p>The page is looking for <code id="note-path"></code>. Upload the game's HTML file there and it will open here on refresh.</p>
+    </div>
+  </div>
+  <div class="player-foot">
+    <p id="p-controls"></p>
+    <p id="p-blurb"></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
