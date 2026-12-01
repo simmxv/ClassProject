@@ -194,7 +194,7 @@ async function openGame(id) {
   playerEl.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("close").focus();
-  document.title = game.title + " — Scuolagiochi";
+  document.title = "Google";
 
   await mountGame(game);
 }
@@ -206,7 +206,7 @@ function closeGame() {
   frame.hidden = false;
   stageNote.hidden = true;
   state.active = null;
-  document.title = "Scuolagiochi";
+  document.title = "Google";
 }
 
 /* Routing ------------------------------------------------------------- */
