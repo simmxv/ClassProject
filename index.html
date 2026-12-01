@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scuola Giochi</title>
+<meta name="description" content="Free browser games, no downloads.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" aria-label="Home">Scuola<b>Giochi</b></a>
+  <label class="search">
+    <span class="sr">Search games</span>
+    <input id="q" type="search" placeholder="Search games" autocomplete="off">
+  </label>
+</header>
+
+<main>
+  <section id="home">
+    <nav id="cats" class="cats" aria-label="Categories"></nav>
+    <p id="count" class="count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No games match. Try another word or category.</p>
+  </section>
+
+  <section id="play" hidden>
+    <div class="bar">
+      <button id="back" class="btn">Back to games</button>
+      <h1 id="ptitle"></h1>
+      <button id="fs" class="btn alt">Full screen</button>
+    </div>
+    <div class="stage"><iframe id="frame" title="Game" allow="fullscreen; gamepad; autoplay" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms" referrerpolicy="no-referrer"></iframe></div>
+    <h2 class="more">More games</h2>
+    <div id="related" class="grid"></div>
+  </section>
+</main>
+
+<footer>Scuola Giochi · games open in a frame, nothing is installed.</footer>
+<script src="app.js"></script>
+</body>
+</html>
