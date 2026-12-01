@@ -66,7 +66,7 @@ function makeCard(game) {
   const index = state.games.indexOf(game);
   const card = document.createElement("a");
   card.className = "card";
-  card.href = "#play/" + encodeURIComponent(game.id);
+  card.href = "#" + encodeURIComponent(game.id);
   card.dataset.id = game.id;
 
   const cover = document.createElement("div");
@@ -96,15 +96,25 @@ function makeCard(game) {
   title.className = "card-title";
   title.textContent = game.title;
 
-  const blurb = document.createElement("p");
-  blurb.className = "card-blurb";
-  blurb.textContent = game.blurb || "";
+  if (game.blurb && game.blurb.trim()) {
+    const blurb = document.createElement("p");
+    blurb.className = "card-blurb";
+    blurb.textContent = game.blurb;
+    body.appendChild(blurb);
+  }
+
+  if (game.warn) {
+    const warn = document.createElement("p");
+    warn.className = "card-warn";
+    warn.textContent = game.warn;
+    body.appendChild(warn);
+  }
 
   const play = document.createElement("span");
   play.className = "card-play";
   play.textContent = "→";
 
-  body.append(cat, title, blurb, play);
+  body.append(cat, title, play);
   card.append(cover, body);
   return card;
 }
@@ -212,7 +222,7 @@ function closeGame() {
 /* Routing ------------------------------------------------------------- */
 
 function route() {
-  const match = location.hash.match(/^#play\/(.+)$/);
+  const match = location.hash.match(/^#(?:play\/)?(.+)$/);
   if (match) {
     openGame(decodeURIComponent(match[1]));
   } else {
@@ -273,7 +283,7 @@ document.getElementById("surprise").addEventListener("click", () => {
   const pool = visibleGames();
   if (!pool.length) return;
   const pick = pool[Math.floor(Math.random() * pool.length)];
-  location.hash = "play/" + encodeURIComponent(pick.id);
+  location.hash = encodeURIComponent(pick.id);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -292,7 +302,7 @@ window.addEventListener("hashchange", route);
 
 /* Boot ---------------------------------------------------------------- */
 
-fetch("games.json")
+fetch("games.json", { cache: "no-store" })
   .then((response) => {
     if (!response.ok) throw new Error("games.json " + response.status);
     return response.json();
