@@ -11,40 +11,8 @@
     { "id": "day-in-the-office", "title": "A Day In The Office", "category": "Simulation", "file": "A Day In The Office/cladayintheoffice.html", "art": "💼", "blurb": "Work through a strange and unpredictable day at the office.", "controls": "Mouse", "tags": ["simulation", "comedy"] },
     { "id": "balls-with-weapons", "title": "A Game About Balls With Weapons", "category": "Action", "file": "A Game About Balls With Weapons/clagameaboutballswithweapons.html", "art": "🎯", "blurb": "Bounce, aim and fight with an arsenal of unusual weapons.", "controls": "Mouse and keyboard", "tags": ["action", "shooter"] },
     { "id": "advent-neon", "title": "Advent Neon", "category": "Action", "file": "Advent Neon/cladventneon.html", "art": "⚡", "blurb": "Race through neon hazards and keep moving.", "controls": "Keyboard", "tags": ["action", "platform"] },
-    { "id": "adventure-capitalist", "title": "Adventure Capitalist", "category": "Strategy", "file": "Adventure Capitalist/clAdventureCapatalist.html", "art": "💰", "blurb": "Build businesses and grow a one-person empire.", "controls": "Mouse", "tags": ["idle", "management"] },
+    { "id": "adventure-capitalist", "title": "AdVenture Capitalist", "category": "Strategy", "file": "Adventure Capitalist/clAdventureCapatalist.html", "art": "💰", "blurb": "Build businesses and grow a one-person empire.", "controls": "Mouse", "tags": ["idle", "management"] },
     { "id": "ahoy-survival", "title": "Ahoy Survival", "category": "Survival", "file": "Ahoy Survival/clahoysurvival.html", "art": "🌊", "blurb": "Survive the open sea and find a way to stay afloat.", "controls": "Keyboard", "tags": ["survival", "ocean"] },
-    { "id": "airline-tycoon-idle", "title": "Airline Tycoon Idle", "category": "Strategy", "file": "Airline Tycoon Idle/clairlinetycoonidle.html", "art": "✈️", "blurb": "Build routes, expand the fleet and manage your airline.", "controls": "Mouse", "tags": ["idle", "management"] },
-
-    { "id": "snake", "title": "Snake", "category": "Arcade", "file": "snake/index.html", "art": "🐍", "blurb": "Eat, grow, and try not to bite your own tail.", "controls": "Arrow keys or WASD", "tags": ["classic", "one player"] },
-    { "id": "breakout", "title": "Brick Breaker", "category": "Arcade", "file": "breakout/index.html", "art": "🧱", "blurb": "Bounce the ball and clear every brick in the wall.", "controls": "Mouse or arrow keys", "tags": ["classic", "paddle"] },
-    { "id": "pacman", "title": "Maze Muncher", "category": "Arcade", "file": "pacman/index.html", "art": "🟡", "blurb": "Clear the maze before the ghosts close in.", "controls": "Arrow keys", "tags": ["classic", "maze"] },
-    { "id": "flappy", "title": "Flappy Bird", "category": "Arcade", "file": "flappy/index.html", "art": "🐤", "blurb": "Tap to flap through the gaps and keep going.", "controls": "Space, click or tap", "tags": ["one player", "hard"] },
-    { "id": "doodle-jump", "title": "Doodle Jump", "category": "Arcade", "file": "doodle-jump/index.html", "art": "🦘", "blurb": "Bounce upward on platforms for as long as you can.", "controls": "Arrow keys", "tags": ["one player"] },
-    { "id": "dino-run", "title": "Dino Run", "category": "Arcade", "file": "dino-run/index.html", "art": "🦖", "blurb": "Jump the cacti and duck under the birds.", "controls": "Space or up arrow", "tags": ["endless", "one player"] },
-    { "id": "frogger", "title": "Frogger", "category": "Arcade", "file": "frogger/index.html", "art": "🐸", "blurb": "Cross the road and the river without getting squashed.", "controls": "Arrow keys", "tags": ["classic"] },
-    { "id": "pinball", "title": "Pinball", "category": "Arcade", "file": "pinball/index.html", "art": "🎱", "blurb": "Keep the ball alive and build up the multiplier.", "controls": "Arrow keys", "tags": ["one player"] },
-
-    { "id": "tetris", "title": "Block Drop", "category": "Puzzle", "file": "tetris/index.html", "art": "🟦", "blurb": "Stack the falling pieces and clear full rows.", "controls": "Arrow keys, space to drop", "tags": ["classic", "blocks"] },
-    { "id": "2048", "title": "2048", "category": "Puzzle", "file": "2048/index.html", "art": "🔢", "blurb": "Slide the tiles and chase the 2048 square.", "controls": "Arrow keys or swipe", "tags": ["numbers", "one player"] },
-    { "id": "minesweeper", "title": "Minesweeper", "category": "Puzzle", "file": "minesweeper/index.html", "art": "💣", "blurb": "Flag the mines, clear the board, keep your nerve.", "controls": "Click, right-click to flag", "tags": ["classic", "logic"] },
-    { "id": "sudoku", "title": "Sudoku", "category": "Puzzle", "file": "sudoku/index.html", "art": "🔲", "blurb": "Fill the grid so every row, column and box works out.", "controls": "Mouse and number keys", "tags": ["numbers", "logic"] },
-    { "id": "connect-four", "title": "Connect Four", "category": "Puzzle", "file": "connect-four/index.html", "art": "🔴", "blurb": "Line up four discs before your opponent does.", "controls": "Mouse or tap", "tags": ["2 player", "strategy"] },
-    { "id": "tic-tac-toe", "title": "Tic Tac Toe", "category": "Puzzle", "file": "tic-tac-toe/index.html", "art": "❌", "blurb": "Three in a row, or the computer gets there first.", "controls": "Mouse or tap", "tags": ["classic", "2 player"] },
-    { "id": "memory", "title": "Memory Match", "category": "Puzzle", "file": "memory/index.html", "art": "🃏", "blurb": "Flip the cards and pair up the matching pictures.", "controls": "Mouse or tap", "tags": ["cards", "memory"] },
-    { "id": "hangman", "title": "Hangman", "category": "Puzzle", "file": "hangman/index.html", "art": "🔤", "blurb": "Guess the word before the drawing is finished.", "controls": "Keyboard", "tags": ["words", "classic"] },
-    { "id": "word-guess", "title": "Word Guess", "category": "Puzzle", "file": "word-guess/index.html", "art": "🟩", "blurb": "Six tries to find the hidden five-letter word.", "controls": "Keyboard", "tags": ["words", "daily"] },
-    { "id": "maze", "title": "Maze Runner", "category": "Puzzle", "file": "maze/index.html", "art": "🌀", "blurb": "Find the exit in a maze that keeps growing.", "controls": "Arrow keys or WASD", "tags": ["maze", "one player"] },
-
-    { "id": "space-invaders", "title": "Space Invaders", "category": "Action", "file": "space-invaders/index.html", "art": "👾", "blurb": "Hold the line against descending waves of aliens.", "controls": "Arrow keys, space to fire", "tags": ["classic", "shooter"] },
-    { "id": "asteroids", "title": "Asteroids", "category": "Action", "file": "asteroids/index.html", "art": "☄️", "blurb": "Drift and shoot your way through a field of rocks.", "controls": "Arrow keys, space to fire", "tags": ["classic", "space"] },
-    { "id": "tank-duel", "title": "Tank Duel", "category": "Action", "file": "tank-duel/index.html", "art": "🚀", "blurb": "Last tank standing in a two-player shootout.", "controls": "WASD and arrow keys", "tags": ["2 player", "shooter"] },
-
-    { "id": "basketball", "title": "Hoops", "category": "Sports", "file": "basketball/index.html", "art": "🏀", "blurb": "Sink as many shots as you can before time runs out.", "controls": "Drag and release", "tags": ["one player", "timer"] },
-    { "id": "penalty", "title": "Penalty Kicks", "category": "Sports", "file": "penalty/index.html", "art": "⚽", "blurb": "Beat the keeper from the spot, five kicks each.", "controls": "Mouse or tap to aim", "tags": ["football", "one player"] },
-
-    { "id": "racing", "title": "Night Racer", "category": "Racing", "file": "racing/index.html", "art": "🏎️", "blurb": "Weave through traffic at full speed.", "controls": "Arrow keys", "tags": ["driving", "endless"] },
-
-    { "id": "pong", "title": "Pong", "category": "Retro", "file": "pong/index.html", "art": "🏓", "blurb": "The original rally. First to eleven wins.", "controls": "W/S and arrow keys", "tags": ["classic", "2 player"] },
-    { "id": "simon", "title": "Simon Says", "category": "Retro", "file": "simon/index.html", "art": "🎵", "blurb": "Repeat the colour sequence, one step longer each round.", "controls": "Mouse or tap", "tags": ["memory", "colors"] }
+    { "id": "airline-tycoon-idle", "title": "Airline Tycoon Idle", "category": "Strategy", "file": "Airline Tycoon Idle/clairlinetycoonidle.html", "art": "✈️", "blurb": "Build routes, expand the fleet and manage your airline.", "controls": "Mouse", "tags": ["idle", "management"] }
   ]
 }

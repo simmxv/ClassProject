@@ -40,7 +40,7 @@ function coverFor(game, index) {
 }
 
 function urlFor(game) {
-  return state.base + game.file;
+  return (state.base + game.file).split("/").map(encodeURIComponent).join("/");
 }
 
 function matches(game) {
