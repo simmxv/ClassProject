@@ -102,7 +102,7 @@ function makeCard(game) {
 
   const play = document.createElement("span");
   play.className = "card-play";
-  play.textContent = "Play →";
+  play.textContent = "→";
 
   body.append(cat, title, blurb, play);
   card.append(cover, body);
@@ -115,7 +115,7 @@ function render() {
   list.forEach((game) => frag.appendChild(makeCard(game)));
   grid.replaceChildren(frag);
   emptyEl.hidden = list.length > 0;
-  countEl.textContent = list.length === 1 ? "1 game" : list.length + " games";
+  countEl.textContent = String(list.length);
 
   const featured = list[0] || state.games[0];
   if (featured) {
@@ -189,7 +189,7 @@ async function openGame(id) {
   document.getElementById("p-cat").textContent = game.category;
   document.getElementById("p-controls").textContent = game.controls || "";
   document.getElementById("p-blurb").textContent = game.blurb || "";
-  frame.title = game.title + " game";
+  frame.title = game.title;
 
   playerEl.hidden = false;
   document.body.style.overflow = "hidden";
@@ -206,7 +206,7 @@ function closeGame() {
   frame.hidden = false;
   stageNote.hidden = true;
   state.active = null;
-  document.title = "Scuolagiochi — small browser games";
+  document.title = "Scuolagiochi";
 }
 
 /* Routing ------------------------------------------------------------- */
@@ -306,10 +306,10 @@ fetch("games.json")
   })
   .catch((error) => {
     console.error(error);
-    countEl.textContent = "Couldn't load games.json";
+    countEl.textContent = "Couldn't load the catalog.";
     emptyEl.hidden = false;
-    emptyEl.querySelector(".empty-title").textContent = "The game list didn't load.";
+    emptyEl.querySelector(".empty-title").textContent = "The list didn't load.";
     emptyEl.querySelector("p:not(.empty-title)").textContent =
-      "games.json could not be read. Check that it sits next to index.html.";
+      "The catalog could not be read. Check that it sits next to index.html.";
     resetEl.hidden = true;
   });
