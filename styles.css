@@ -390,6 +390,17 @@ button, input, select { font: inherit; color: inherit; }
   content: "";
   opacity: 0.55;
 }
+.card-cover-image {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.55rem;
+  object-fit: contain;
+}
+.card-cover.has-cover .card-art,
+.card-cover.has-cover .card-initial { display: none; }
 .card-art {
   position: relative;
   z-index: 1;
@@ -428,16 +439,6 @@ button, input, select { font: inherit; color: inherit; }
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-.card-warn {
-  margin-top: 0.4rem;
-  padding: 0.35rem 0.5rem;
-  border: 1px solid rgba(246, 189, 96, 0.16);
-  border-radius: 8px;
-  background: rgba(246, 189, 96, 0.08);
-  color: #f3c779;
-  font-size: 0.7rem;
-  line-height: 1.35;
 }
 .card-play {
   margin-top: auto;
@@ -486,6 +487,26 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 0.82rem;
 }
 .foot-note { color: var(--ink-3); }
+.credits { padding-block: 4rem 5rem; }
+.credits h1 { margin-bottom: 0.6rem; font-size: clamp(2.4rem, 6vw, 3.8rem); }
+.credits-intro { max-width: 68ch; margin-bottom: 2rem; color: var(--ink-2); }
+.credit-list { display: grid; gap: 0.8rem; }
+.credit-item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.credit-item img { width: 120px; height: 76px; object-fit: contain; }
+.credit-item h2 { margin-bottom: 0.25rem; font-size: 1rem; }
+.credit-item p { color: var(--ink-2); font-size: 0.85rem; }
+.credit-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.82rem; }
+.credit-license { margin-top: 2rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.credit-license pre { overflow-x: auto; margin-top: 0.6rem; color: var(--ink-2); white-space: pre-wrap; font-size: 0.78rem; }
 
 /* Player */
 .player {
@@ -601,11 +622,12 @@ button, input, select { font: inherit; color: inherit; }
   .card-body { padding: 0.75rem; }
   .card-title { font-size: 0.94rem; }
   .card-blurb { font-size: 0.76rem; }
-  .card-warn { font-size: 0.65rem; }
   .about { padding-block: 3.5rem; }
   .about-box { grid-template-columns: 1fr; gap: 0.9rem; }
   .about-box h2 { grid-column: auto; }
   .foot-row { min-height: 68px; }
+  .credit-item { grid-template-columns: 84px minmax(0, 1fr); gap: 0.7rem; padding: 0.7rem; }
+  .credit-item img { width: 84px; height: 64px; }
 }
 @media (max-width: 420px) {
   .wrap { width: min(100% - 1.25rem, var(--wrap)); }

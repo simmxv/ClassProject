@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image credits · ClassProject</title>
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="./" aria-label="ClassProject home">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-name">ClassProject</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap credits">
+  <p class="kicker">CLASS PROJECT <span aria-hidden="true">·</span> SOURCES</p>
+  <h1>Image credits</h1>
+  <p class="credits-intro">These cover images are stored with the site. Each image title, available credit/source information, and stated license or permission status are listed below; optimized images are marked. Games without a credited cover continue to use their emoji artwork.</p>
+  <div class="credit-list" id="credit-list" aria-live="polite"></div>
+  <p class="credit-error" id="credit-error" hidden>Image credits could not be loaded. Please try again later.</p>
+  <section class="credit-license" id="mit-license" hidden>
+    <h2>MIT License notice for the Antimatter Dimensions logo</h2>
+    <pre>Copyright (c) Ivar "Hevipelle" Kerajärvi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+  </section>
+</main>
+
+<script>
+const list = document.getElementById("credit-list");
+const error = document.getElementById("credit-error");
+const mitLicense = document.getElementById("mit-license");
+
+function addLink(container, label, href) {
+  if (!href || !/^https?:\/\//i.test(href)) return;
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = label;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  container.appendChild(link);
+}
+
+fetch("games.json", { cache: "no-store" })
+  .then((response) => {
+    if (!response.ok) throw new Error("games.json " + response.status);
+    return response.json();
+  })
+  .then((data) => {
+    const games = (Array.isArray(data.games) ? data.games : []).filter((game) => game.cover);
+    games.forEach((game) => {
+      const item = document.createElement("article");
+      item.className = "credit-item";
+
+      const image = document.createElement("img");
+      image.src = game.cover;
+      image.alt = "";
+      image.loading = "lazy";
+      item.appendChild(image);
+
+      const details = document.createElement("div");
+      const title = document.createElement("h2");
+      title.textContent = game.title;
+      details.appendChild(title);
+
+      const credit = document.createElement("p");
+      credit.textContent = "“" + game.coverTitle + "”" +
+        (game.coverCredit ? " by " + game.coverCredit : " · " + game.coverCreditLabel) +
+        (game.coverModified ? " · Optimized for web display" : "") +
+        " · License: " + game.coverLicense;
+      details.appendChild(credit);
+
+      const links = document.createElement("div");
+      links.className = "credit-links";
+      addLink(links, "Source on Wikimedia Commons", game.coverSource);
+      if (game.coverSourceLabel) {
+        const source = document.createElement("span");
+        source.textContent = "Source: " + game.coverSourceLabel;
+        links.appendChild(source);
+      }
+      addLink(links, "License details", game.coverLicenseUrl);
+      details.appendChild(links);
+      item.appendChild(details);
+      list.appendChild(item);
+
+      if (game.coverLicense === "MIT") mitLicense.hidden = false;
+    });
+  })
+  .catch((cause) => {
+    console.error("Could not load image credits", cause);
+    error.hidden = false;
+  });
+</script>
+</body>
+</html>

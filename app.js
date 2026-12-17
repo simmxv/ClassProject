@@ -85,6 +85,21 @@ function makeCard(game) {
 
   cover.append(art, initial);
 
+  if (game.cover) {
+    const image = document.createElement("img");
+    image.className = "card-cover-image";
+    image.src = game.cover;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      cover.classList.remove("has-cover");
+      image.remove();
+    }, { once: true });
+    cover.classList.add("has-cover");
+    cover.appendChild(image);
+  }
+
   const body = document.createElement("div");
   body.className = "card-body";
 
@@ -101,13 +116,6 @@ function makeCard(game) {
     blurb.className = "card-blurb";
     blurb.textContent = game.blurb;
     body.appendChild(blurb);
-  }
-
-  if (game.warn) {
-    const warn = document.createElement("p");
-    warn.className = "card-warn";
-    warn.textContent = game.warn;
-    body.appendChild(warn);
   }
 
   const play = document.createElement("span");
